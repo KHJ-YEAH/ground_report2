@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///C:/Users/hdec/Downloads/high5_m2_exec_1.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIGH-5 · 존중과 배려</title>
+<link href="./HIGH-5 · 존중과 배려_files/css2" rel="stylesheet">
+<style>
+:root{
+  --navy:#08111F;--navy2:#0F1E35;--navy3:#162840;
+  --gold:#F0A500;--gold2:#FFD166;
+  --m2:#8B5CF6;--m2l:#F5F3FF;--m2d:#6D28D9;--m2mid:#C4B5FD;
+  --bg:#F0F4F8;--card:#fff;--text:#0F172A;--sub:#475569;--muted:#94A3B8;--border:#E2E8F0;
+  --db-h:172px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);padding-top:var(--db-h);transition:padding-top .35s ease}
+body.db-hidden{padding-top:0}
+
+/* ═══ DASHBOARD ════════════════════════════════ */
+.dashboard{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:linear-gradient(160deg,#060E1A 0%,#0C1B30 55%,#071525 100%);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  box-shadow:0 6px 40px rgba(0,0,0,.5);
+  transition:transform .35s ease;
+}
+.dashboard.hidden{transform:translateY(-100%)}
+.db-inner{max-width:100%;margin:0 auto;padding:0 32px}
+.db-topbar{display:flex;align-items:center;gap:14px;padding:9px 0;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(255,255,255,.06)}
+.db-back{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.8);font-size:13px;font-weight:700;padding:6px 14px;border-radius:7px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;flex-shrink:0}
+.db-brand-main{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:1.5px;color:#fff}
+.db-brand-main span{color:var(--gold)}
+.db-brand-sub{font-size:9px;color:rgba(255,255,255,.3);letter-spacing:1px;margin-top:1px}
+.db-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.dbc{padding:9px 14px;border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;justify-content:center}
+.dbc:last-child{border-right:none}
+.dbc-lbl{font-size:11px;font-weight:700;letter-spacing:.4px;color:rgba(255,255,255,.38);margin-bottom:2px;white-space:nowrap}
+.dbc-val{font-size:28px;font-weight:900;line-height:1;letter-spacing:-1px}
+.dbc-val .u{font-size:13px;font-weight:600;color:rgba(255,255,255,.45);letter-spacing:0;margin-left:1px}
+.dbc-sub{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px;white-space:nowrap}
+.gold{color:var(--gold)}
+.s-row{display:flex;gap:3px;margin-top:4px}
+.sd{width:24px;height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;background:rgba(255,255,255,.07);color:rgba(255,255,255,.3)}
+.sd.on{background:var(--gold);color:var(--navy)}
+.sd.today{background:rgba(240,165,0,.22);color:var(--gold);border:1.5px solid var(--gold)}
+.db-mis{padding:9px 12px}
+.db-mis-lbl{font-size:11px;font-weight:700;color:rgba(255,255,255,.38);margin-bottom:5px;letter-spacing:.3px}
+.mi-list{display:flex;flex-direction:column;gap:3px}
+.mi{display:flex;align-items:center;gap:0}
+.mi-chk{width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s;flex-shrink:0}
+.mi-chk.done{background:var(--m2);border-color:var(--m2);color:#fff}
+.mi-txt{font-size:12px;color:rgba(255,255,255,.7);flex:1;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-pts{font-size:12px;font-weight:700;color:var(--gold2);text-align:right;padding-left:10px;white-space:nowrap;flex-shrink:0;min-width:52px}
+.dbc-prog{padding:9px 12px;border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;justify-content:center;position:relative}
+.db-pbar{height:6px;background:rgba(255,255,255,.1);border-radius:3px;margin:5px 0 3px;overflow:hidden}
+.db-pfill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--m2),var(--m2mid))}
+.db-pbtn{font-size:11px;font-weight:700;color:rgba(255,255,255,.4);background:none;border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:2px 8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .15s;display:inline-block;width:fit-content;margin-top:2px}
+.db-pbtn:hover{color:var(--m2mid);border-color:rgba(139,92,246,.3)}
+.prog-inline{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:0 0 10px 10px;padding:10px 14px;z-index:600;box-shadow:0 8px 32px rgba(0,0,0,.45)}
+.prog-inline.open{display:block}
+.pil-title{font-size:10px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:8px}
+.pil-row{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.pil-row:last-child{margin-bottom:0}
+.pil-lbl{font-size:11px;color:rgba(255,255,255,.5);min-width:66px;flex-shrink:0}
+.pil-bw{flex:1;height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.pil-bf{height:100%;border-radius:3px}
+.pil-pct{font-size:11px;font-weight:700;color:rgba(255,255,255,.65);min-width:30px;text-align:right}
+.db-leader{padding:9px 12px;background:rgba(239,68,68,.05);border-left:1px solid rgba(239,68,68,.12)}
+.db-leader-lbl{font-size:11px;font-weight:700;color:rgba(255,120,120,.5);margin-bottom:4px;letter-spacing:.3px}
+.lm{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12px;color:rgba(255,255,255,.65)}
+.lm-av{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0}
+.lm-st{margin-left:auto;font-size:11px;font-weight:700}
+.lm-done{color:#34D399}.lm-todo{color:rgba(255,140,140,.8)}
+.nudge-btn{width:100%;margin-top:5px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.25);color:rgba(255,160,160,.85);font-size:11px;font-weight:700;padding:5px;border-radius:6px;cursor:pointer;font-family:'Noto Sans KR',sans-serif}
+
+/* ═══ MAIN ══════════════════════════════════════ */
+.main{width:100%;padding:22px 32px 80px}
+.db-toggle-wrap{display:flex;justify-content:center;margin-bottom:16px}
+.db-toggle-btn{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:rgba(255,255,255,.7);font-size:12px;font-weight:700;padding:7px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);cursor:pointer;font-family:'Noto Sans KR',sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.2);transition:all .2s}
+.db-toggle-btn:hover{background:var(--navy3);color:#fff}
+
+/* HERO */
+.page-hero{background:var(--navy);border-radius:16px;padding:26px 40px;margin-bottom:22px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.page-hero::after{content:'MONTH 2';font-family:'Bebas Neue',sans-serif;font-size:160px;position:absolute;right:-10px;bottom:-20px;color:rgba(255,255,255,.025);line-height:1;pointer-events:none}
+.ph-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3);color:var(--m2mid);font-size:10px;font-weight:700;letter-spacing:2px;padding:4px 12px;border-radius:999px;margin-bottom:12px;text-transform:uppercase}
+.ph-badge::before{content:'●';font-size:6px;animation:blink 2s infinite}
+.ph-month-title{font-size:28px;font-weight:900;color:#fff;margin-bottom:8px}
+.ph-keymsg{display:inline-block;font-size:18px;font-weight:700;color:var(--gold2);background:rgba(240,165,0,.1);border-left:4px solid var(--gold);padding:10px 18px;border-radius:0 10px 10px 0}
+
+/* WEEK TABS */
+.week-nav{display:flex;gap:8px;margin-bottom:26px}
+.wn-btn{flex:1;padding:13px 8px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;color:var(--muted);transition:all .2s;font-family:'Noto Sans KR',sans-serif;text-align:center}
+.wn-btn:hover{border-color:var(--m2mid);color:var(--m2)}
+.wn-btn.active{background:var(--m2);color:#fff;border-color:var(--m2);box-shadow:0 4px 14px rgba(139,92,246,.35)}
+.wn-sub{font-size:11px;font-weight:500;opacity:.75;display:block;margin-top:2px}
+.week-panel{display:none;animation:fadeUp .28s ease}
+.week-panel.active{display:block}
+.sec-label{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ─── SHARED COMPONENTS ──────────────────────── */
+.card{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden}
+.card-header{padding:16px 22px;border-bottom:1px solid var(--border);background:#FAFBFD}
+.card-header-title{font-size:16px;font-weight:800;color:var(--text)}
+.card-header-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.card-body{padding:22px}
+
+/* ─── WEEK 1~2 : 존중·배려 지수 ──────────────── */
+.w12-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+
+/* Star rating */
+.star-card{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden}
+.star-card-head{padding:16px 20px;background:linear-gradient(135deg,var(--m2l),#EDE9FE);border-bottom:1px solid var(--border)}
+.scq-num{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--m2d);text-transform:uppercase;margin-bottom:6px}
+.scq-text{font-size:15px;font-weight:700;color:var(--text);line-height:1.65}
+.star-card-body{padding:18px 20px}
+.star-row{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.star-label{font-size:13px;font-weight:600;color:var(--sub);min-width:60px}
+.stars{display:flex;gap:5px}
+.star{font-size:26px;cursor:pointer;transition:transform .15s;color:#E2E8F0}
+.star:hover,.star.lit{color:#F59E0B;transform:scale(1.15)}
+.star.lit{animation:starPop .2s ease}
+.star-result-bar{height:10px;background:var(--border);border-radius:5px;overflow:hidden;margin-top:4px}
+.srb-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--m2d),var(--m2));transition:width .6s ease}
+.srb-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:4px}
+.srb-avg{color:var(--m2d)}
+.srb-total{color:var(--muted)}
+.submit-vote-btn{width:100%;margin-top:14px;background:var(--m2);color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .18s}
+.submit-vote-btn:hover{background:var(--m2d)}
+.submit-vote-btn:disabled{opacity:.4;cursor:not-allowed}
+.vote-result-msg{margin-top:10px;font-size:13px;color:var(--m2d);font-weight:600;display:none;background:var(--m2l);padding:10px 14px;border-radius:8px;border:1px solid var(--m2mid)}
+.vote-result-msg.show{display:block}
+
+/* Respect type test */
+.type-test-card{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden}
+.ttc-head{padding:16px 20px;background:linear-gradient(135deg,#F3E8FF,#EDE9FE);border-bottom:1px solid var(--border)}
+.ttc-title{font-size:16px;font-weight:800;color:var(--text);margin-bottom:4px}
+.ttc-sub{font-size:12px;color:var(--muted)}
+.ttc-body{padding:18px 20px}
+.test-q{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.test-q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.test-q-text{font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px}
+.test-opts{display:flex;gap:7px;flex-wrap:wrap}
+.test-opt{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;border:1.5px solid var(--border);cursor:pointer;background:#fff;color:var(--sub);transition:all .15s}
+.test-opt:hover{border-color:var(--m2);color:var(--m2)}
+.test-opt.chosen{border-color:var(--m2);background:var(--m2l);color:var(--m2d)}
+.test-submit{width:100%;margin-top:14px;background:var(--m2);color:#fff;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif}
+/* type result card */
+.type-result{display:none;margin-top:14px;border-radius:12px;overflow:hidden;border:2px solid var(--m2mid)}
+.type-result.show{display:block;animation:fadeUp .3s ease}
+.tr-header{background:linear-gradient(135deg,var(--m2d),var(--m2));padding:16px 20px;text-align:center}
+.tr-emoji{font-size:40px;margin-bottom:6px}
+.tr-type-name{font-size:20px;font-weight:900;color:#fff;margin-bottom:4px}
+.tr-type-sub{font-size:13px;color:rgba(255,255,255,.7)}
+.tr-body{padding:16px 20px;background:var(--m2l)}
+.tr-desc{font-size:14px;color:var(--sub);line-height:1.8;margin-bottom:12px}
+.tr-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tr-tag{font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--m2);color:#fff}
+
+/* Respect Map */
+.respect-map-card{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden;margin-bottom:20px}
+.rmc-head{padding:16px 22px;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.rmc-title{font-size:16px;font-weight:800;color:#fff;margin-bottom:2px}
+.rmc-sub{font-size:12px;color:rgba(255,255,255,.45)}
+.rmc-body{padding:22px;display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center}
+/* hexagon chart */
+.hex-wrap{position:relative;width:240px;height:240px;flex-shrink:0}
+.hex-wrap svg{width:100%;height:100%}
+.hex-member-list{display:flex;flex-direction:column;gap:8px}
+.hml-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);border-radius:10px;border:1px solid var(--border)}
+.hml-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.hml-name{font-size:13px;font-weight:700;color:var(--text);min-width:60px}
+.hml-type{font-size:12px;color:var(--sub)}
+.hml-badge{margin-left:auto;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--m2l);color:var(--m2d)}
+
+/* ─── THANK YOU RELAY ─────────────────────────── */
+.relay-section{margin-bottom:20px}
+.relay-intro{background:var(--card);border-radius:14px;border:1px solid var(--border);padding:16px 22px;margin-bottom:16px;font-size:15px;color:var(--sub);line-height:1.8}
+.relay-intro strong{color:var(--text)}
+/* letter compose */
+.letter-compose{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden;margin-bottom:16px}
+.lc-head{padding:14px 20px;background:linear-gradient(135deg,#FDF2F8,#FCE7F3);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.lc-head-title{font-size:15px;font-weight:800;color:var(--text)}
+.lc-head-sub{font-size:12px;color:var(--muted)}
+.lc-body{padding:20px}
+.lc-form{display:flex;flex-direction:column;gap:12px}
+.lc-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lc-label{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap}
+.lc-select{border:1.5px solid var(--border);border-radius:8px;padding:9px 14px;font-size:14px;font-family:'Noto Sans KR',sans-serif;color:var(--text);outline:none;background:#fff;flex:1;min-width:160px}
+.lc-select:focus{border-color:var(--m2)}
+.lc-input{border:1.5px solid var(--border);border-radius:8px;padding:9px 14px;font-size:14px;font-family:'Noto Sans KR',sans-serif;color:var(--text);outline:none;flex:2;min-width:200px}
+.lc-input:focus{border-color:var(--m2)}
+.lc-preview{background:#FDF2F8;border:1.5px dashed #F9A8D4;border-radius:10px;padding:16px 18px;font-size:15px;color:var(--text);line-height:1.9;min-height:70px}
+.lc-preview .name-hl{color:var(--m2d);font-weight:800}
+.lc-preview .msg-hl{color:#BE185D;font-weight:700}
+.lc-send-btn{background:linear-gradient(135deg,#EC4899,#BE185D);color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .18s;align-self:flex-start}
+.lc-send-btn:hover{filter:brightness(1.08);box-shadow:0 4px 14px rgba(190,24,93,.3)}
+.lc-progress{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--sub)}
+.lc-prog-bar{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.lc-prog-fill{height:100%;background:linear-gradient(90deg,#EC4899,#F472B6);border-radius:4px;transition:width .5s}
+
+/* received letter */
+.letter-inbox{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden}
+.li-head{padding:14px 20px;background:linear-gradient(135deg,#FDF2F8,#FCE7F3);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.li-head-title{font-size:15px;font-weight:800;color:var(--text)}
+.li-badge{background:#EC4899;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}
+.letter-list{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.letter-item{border-radius:12px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:box-shadow .2s}
+.letter-item:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.letter-item-header{padding:12px 16px;display:flex;align-items:center;gap:10px;background:#FDF2F8}
+.li-envelope{font-size:22px;flex-shrink:0}
+.li-from{font-size:13px;color:var(--muted)}
+.li-time{font-size:11px;color:var(--muted);margin-left:auto}
+.li-new{width:8px;height:8px;border-radius:50%;background:#EC4899;flex-shrink:0}
+.letter-item-body{padding:14px 16px;background:#fff;display:none;font-size:15px;color:var(--text);line-height:1.85;border-top:1px solid var(--border)}
+.letter-item-body.open{display:block;animation:fadeUp .2s ease}
+.letter-item-body .letter-text{font-style:italic;color:var(--sub);background:#FDF2F8;border-left:3px solid #EC4899;padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.letter-item-body .letter-sig{font-size:13px;color:var(--muted);text-align:right}
+.letter-item-body .next-person{margin-top:12px;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.nominate-row{padding:14px 20px;background:#FDF8FF;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.nom-label{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
+.nom-select{flex:1;border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-family:'Noto Sans KR',sans-serif;color:var(--text);outline:none;background:#fff}
+.nom-select:focus{border-color:var(--m2)}
+.nom-btn{background:var(--m2);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;white-space:nowrap}
+
+/* ─── WEEK 2~4 : 리더 피드백 ─────────────────── */
+.leader-feedback-section{margin-bottom:20px}
+.lfs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lf-card{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden}
+.lf-card-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:#FAFBFD}
+.person-photo{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.person-photo svg{width:100%;height:100%}
+.lf-name{font-size:18px;font-weight:900;color:var(--text)}
+.lf-role{font-size:12px;color:var(--muted);margin-top:2px}
+.lf-badge{margin-left:auto;font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.lf-card-body{padding:16px 18px}
+.lf-result-ref{background:var(--m2l);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:var(--sub);line-height:1.7;border-left:3px solid var(--m2)}
+.lf-result-ref strong{color:var(--m2d)}
+.lf-msg-box{background:var(--bg);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--text);line-height:1.85;font-weight:500;border:1px solid var(--border)}
+.lf-card-footer{padding:10px 18px;background:#F8FAFB;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.like-btn{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--muted);cursor:pointer;background:none;border:none;font-family:'Noto Sans KR',sans-serif;font-weight:600;padding:4px 8px;border-radius:6px;transition:all .15s}
+.like-btn:hover,.like-btn.liked{color:#EF4444;background:rgba(239,68,68,.07)}
+.cmt-btn{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--muted);cursor:pointer;background:none;border:none;font-family:'Noto Sans KR',sans-serif;font-weight:600;padding:4px 8px;border-radius:6px;transition:all .15s}
+.cmt-btn:hover{color:var(--m2);background:var(--m2l)}
+.cmt-area{border-top:1px solid var(--border);padding:12px 18px;display:none;background:#FAFBFF}
+.cmt-area.open{display:block}
+.cmt-item{font-size:13px;color:var(--sub);padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;line-height:1.6}
+.cmt-item:last-child{border-bottom:none}
+.ci-av{width:22px;height:22px;border-radius:50%;background:var(--m2l);color:var(--m2d);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.cmt-irow{display:flex;gap:7px;margin-top:8px}
+.cmt-input{flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-family:'Noto Sans KR',sans-serif;outline:none}
+.cmt-input:focus{border-color:var(--m2)}
+.cmt-send{background:var(--m2);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif}
+/* leader thank you letter */
+.lf-letter{background:linear-gradient(135deg,#FDF2F8,#FCE7F3);border-radius:10px;padding:14px 16px;margin-top:12px;border:1.5px dashed #F9A8D4;font-size:14px;line-height:1.85}
+.lfl-to{font-size:12px;color:#BE185D;font-weight:700;margin-bottom:6px}
+.lfl-msg{color:var(--text);font-style:italic}
+.lfl-sig{font-size:12px;color:var(--muted);text-align:right;margin-top:8px}
+
+/* ─── WEEK 4 : 그라운드룰 ────────────────────── */
+.w4-card{background:var(--card);border-radius:16px;border:1px solid var(--border);overflow:hidden;max-width:760px;margin:0 auto}
+.w4-header{padding:24px 30px;background:var(--navy);color:#fff}
+.w4h-lbl{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--m2mid);text-transform:uppercase;margin-bottom:5px}
+.w4h-title{font-size:22px;font-weight:900;margin-bottom:4px}
+.w4h-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.75}
+.w4-body{padding:28px 30px}
+.w4-role-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#EF4444;font-size:12px;font-weight:700;padding:5px 13px;border-radius:999px;margin-bottom:18px}
+.w4-flbl{font-size:14px;font-weight:800;color:var(--text);margin-bottom:5px}
+.w4-fdesc{font-size:13px;color:var(--muted);margin-bottom:9px;line-height:1.65}
+.w4-ta{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;font-size:14px;font-family:'Noto Sans KR',sans-serif;line-height:1.8;color:var(--text);outline:none;resize:vertical;min-height:110px;transition:border .2s}
+.w4-ta:focus{border-color:var(--m2)}
+.w4-dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.w4-df{background:var(--bg);border-radius:9px;padding:12px 14px}
+.w4-dfl{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.w4-dfi{width:100%;border:1px solid var(--border);border-radius:7px;padding:8px 10px;font-size:13px;font-family:'Noto Sans KR',sans-serif;background:#fff;outline:none;color:var(--text)}
+.w4-dfi:focus{border-color:var(--m2)}
+.w4-photo-lbl{font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;margin-top:18px}
+.w4-drop{display:flex;align-items:center;gap:12px;cursor:pointer;padding:16px;background:var(--bg);border:2px dashed var(--border);border-radius:10px;transition:border .2s}
+.w4-drop:hover{border-color:var(--m2)}
+.w4-submit{width:100%;margin-top:20px;background:var(--m2);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .18s}
+.w4-submit:hover{background:var(--m2d);box-shadow:0 4px 16px rgba(139,92,246,.3)}
+.w4-result{padding:24px 30px;background:var(--bg);border-top:1px solid var(--border);display:none}
+.w4-result.show{display:block}
+.w4r-lbl{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:9px}
+.w4r-rule{font-size:17px;font-weight:800;color:var(--m2d);background:var(--m2l);border:1.5px solid var(--m2mid);border-radius:10px;padding:14px 18px;line-height:1.7;margin-bottom:11px}
+.w4r-dets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.w4r-det{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 13px}
+.w4r-dk{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.w4r-dv{font-size:13px;color:var(--text);font-weight:600}
+
+/* anonymous comment */
+.anon-comments{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.anon-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--sub);line-height:1.65;padding:8px 12px;background:var(--m2l);border-radius:8px;border-left:3px solid var(--m2mid)}
+.anon-dot{width:6px;height:6px;border-radius:50%;background:var(--m2);flex-shrink:0;margin-top:5px}
+.anon-input-row{display:flex;gap:8px}
+.anon-input{flex:1;border:1.5px solid var(--border);border-radius:8px;padding:9px 13px;font-size:13px;font-family:'Noto Sans KR',sans-serif;outline:none;color:var(--text)}
+.anon-input:focus{border-color:var(--m2)}
+.anon-send{background:var(--m2);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;white-space:nowrap}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes starPop{0%{transform:scale(.8)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="db">
+  <div class="db-inner">
+  <div class="db-topbar">
+    <button class="db-back" onclick="history.back()">← 보고서</button>
+    <div style="display:flex;flex-direction:column">
+      <div class="db-brand-main">GROUND IN : <span>HIGH-5</span></div>
+      <div class="db-brand-sub">5대 조직문화 지향점 내재화 프로그램</div>
+    </div>
+  </div>
+  <div class="db-cells">
+    <div class="dbc" style="background:rgba(240,165,0,.06)">
+      <div class="dbc-lbl">나의 누적 포인트</div>
+      <div class="dbc-val gold" style="font-size:36px">1,640<span class="u">P</span></div>
+      <div class="dbc-sub" style="color:rgba(240,165,0,.55);font-weight:700">이번주 +180P 획득</div>
+      <div style="margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.06)">
+        <div class="dbc-lbl" style="font-size:10px">우리팀 전체 포인트</div>
+        <div style="font-size:18px;font-weight:700;color:#fff;line-height:1">10,280<span style="font-size:11px;color:rgba(255,255,255,.4);font-weight:500">P</span></div>
+        <div class="dbc-sub" style="font-size:10px">이번주 +940P</div>
+      </div>
+    </div>
+    <div class="dbc">
+      <div class="dbc-lbl">나의 포인트 랭킹</div>
+      <div class="dbc-val gold" style="font-size:30px">18<span class="u">위</span></div>
+      <div style="margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.06)">
+        <div class="dbc-lbl" style="font-size:10px">우리팀 포인트 랭킹</div>
+        <div style="font-size:20px;font-weight:900;color:#fff;line-height:1">2<span style="font-size:11px;color:rgba(255,255,255,.4);font-weight:500">위</span></div>
+        <div class="dbc-sub" style="font-size:10px">전체 142팀 중</div>
+      </div>
+    </div>
+    <div class="dbc">
+      <div class="dbc-lbl">연속 참여 스트릭</div>
+      <div class="dbc-val">7<span class="u" style="color:#fff">일</span></div>
+      <div class="s-row">
+        <div class="sd on">월</div><div class="sd on">화</div><div class="sd on">수</div>
+        <div class="sd on">목</div><div class="sd on">금</div><div class="sd on">토</div><div class="sd today">일</div>
+      </div>
+      <div class="dbc-sub" style="margin-top:3px;font-size:10px">🔥 7일 스트릭 달성! +100P</div>
+    </div>
+    <div class="db-mis">
+      <div class="db-mis-lbl">오늘의 일일 미션</div>
+      <div class="mi-list">
+        <div class="mi"><button class="mi-chk done" onclick="toggleMi(this)">✓</button><span class="mi-txt">오늘 리더 메시지 읽기</span><span class="mi-pts">+10P ✓</span></div>
+        <div class="mi"><button class="mi-chk done" onclick="toggleMi(this)">✓</button><span class="mi-txt">팀원 메시지에 공감 1회 누르기</span><span class="mi-pts">+5P ✓</span></div>
+        <div class="mi"><button class="mi-chk done" onclick="toggleMi(this)">✓</button><span class="mi-txt">이번 주 미션 참여하기</span><span class="mi-pts">+20P ✓</span></div>
+        <div class="mi"><button class="mi-chk" onclick="toggleMi(this)"></button><span class="mi-txt">전사 랭킹 확인하기</span><span class="mi-pts">+5P</span></div>
+        <div class="mi"><button class="mi-chk" onclick="toggleMi(this)"></button><span class="mi-txt">팀원 전체 참여하기</span><span class="mi-pts">+50P</span></div>
+      </div>
+    </div>
+    <div class="dbc-prog">
+      <div class="dbc-lbl">우리팀 진행률</div>
+      <div class="dbc-val" style="color:#fff">64<span class="u">%</span></div>
+      <div class="db-pbar"><div class="db-pfill" style="width:64%"></div></div>
+      <div class="dbc-sub">9 / 14명 완료 · Week 1~2</div>
+      <button class="db-pbtn" onclick="toggleProg(this)">📊 실/본부 상세 ▾</button>
+      <div class="prog-inline" id="progInline">
+        <div class="pil-title">실 · 본부 단위 진행률</div>
+        <div class="pil-row"><span class="pil-lbl">전략사업본부</span><div class="pil-bw"><div class="pil-bf" style="width:80%;background:#10B981"></div></div><span class="pil-pct">80%</span></div>
+        <div class="pil-row"><span class="pil-lbl">기획운영실</span><div class="pil-bw"><div class="pil-bf" style="width:65%;background:var(--m2)"></div></div><span class="pil-pct">65%</span></div>
+        <div class="pil-row"><span class="pil-lbl">개발본부</span><div class="pil-bw"><div class="pil-bf" style="width:70%;background:var(--m2)"></div></div><span class="pil-pct">70%</span></div>
+        <div class="pil-row"><span class="pil-lbl">마케팅실</span><div class="pil-bw"><div class="pil-bf" style="width:50%;background:#F59E0B"></div></div><span class="pil-pct">50%</span></div>
+        <div class="pil-row"><span class="pil-lbl">영업본부</span><div class="pil-bw"><div class="pil-bf" style="width:45%;background:#F59E0B"></div></div><span class="pil-pct">45%</span></div>
+      </div>
+    </div>
+    <div class="db-leader">
+      <div class="db-leader-lbl">👑 팀장 현황판</div>
+      <div class="lm"><div class="lm-av">김</div>김민준<span class="lm-st lm-done">완료</span></div>
+      <div class="lm"><div class="lm-av">이</div>이서연<span class="lm-st lm-done">완료</span></div>
+      <div class="lm"><div class="lm-av">박</div>박도현<span class="lm-st lm-done">완료</span></div>
+      <div class="lm"><div class="lm-av">최</div>최지우<span class="lm-st lm-todo">미완료</span></div>
+      <button class="nudge-btn">📨 미완료 독려</button>
+    </div>
+  </div><!-- /db-cells -->
+  </div><!-- /db-inner -->
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="db-toggle-wrap">
+    <button class="db-toggle-btn" id="dbToggleBtn" onclick="toggleDB()">▲ 대시보드 숨기기</button>
+  </div>
+
+  <div class="page-hero">
+    <div class="ph-badge">Month 2 · 존중과 배려</div>
+    <div class="ph-month-title">존중과 배려</div>
+    <div class="ph-keymsg">"동등하게 존중하고, 서로의 상황을 배려합니다"</div>
+  </div>
+
+  <div class="week-nav">
+    <button class="wn-btn active" onclick="showWeek(1,this)">Week 1<span class="wn-sub">존중·배려 지수</span></button>
+    <button class="wn-btn" onclick="showWeek(2,this)">Week 2<span class="wn-sub">유형 테스트 &amp; 감사 릴레이</span></button>
+    <button class="wn-btn" onclick="showWeek(3,this)">Week 3<span class="wn-sub">리더 피드백</span></button>
+    <button class="wn-btn" onclick="showWeek(4,this)">Week 4<span class="wn-sub">그라운드룰</span></button>
+  </div>
+
+  <!-- ══ WEEK 1 : 존중·배려 지수 투표 ════════════════════ -->
+  <div class="week-panel active" id="week1">
+    <div class="relay-intro"><strong>존중·배려 지수 측정</strong><br>우리 조직의 존중과 배려 수준을 별 5개 척도로 솔직하게 평가해 주세요. 기한 내 팀원 전원의 투표가 완료되면 결과가 조직 리더에게 전달됩니다. (익명)</div>
+
+    <div class="w12-layout">
+      <!-- 문항 1 -->
+      <div class="star-card">
+        <div class="star-card-head">
+          <div class="scq-num">문항 ①</div>
+          <div class="scq-text" style="font-size:18px;font-weight:900;line-height:1.5">"우리 팀은 직급, 연차 관계없이 서로 존중하는 언어와 태도를 유지한다"</div>
+        </div>
+        <div class="star-card-body">
+          <div class="star-row">
+            <span class="star-label">내 평가</span>
+            <div class="stars" id="stars1">
+              <span class="star lit" onclick="rateStar(1,1)">★</span>
+              <span class="star lit" onclick="rateStar(1,2)">★</span>
+              <span class="star lit" onclick="rateStar(1,3)">★</span>
+              <span class="star" onclick="rateStar(1,4)">★</span>
+              <span class="star" onclick="rateStar(1,5)">★</span>
+            </div>
+            <span id="star1-val" style="font-size:15px;font-weight:700;color:var(--m2d);margin-left:8px">3점</span>
+          </div>
+          <!-- 팀 전체 평균 가로 차트만 -->
+          <div style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px">
+              <span>팀 전체 평균 결과</span><span style="color:var(--m2d)">3.6점 / 5점</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--muted);flex-shrink:0">1점</span>
+              <div class="star-result-bar" style="flex:1;height:16px"><div class="srb-fill" style="width:72%;height:100%"></div></div>
+              <span style="font-size:12px;color:var(--muted);flex-shrink:0">5점</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:5px">14명 참여 완료</div>
+          </div>
+          <!-- 익명 한 줄 의견 -->
+          <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
+            <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px">💬 이 문항에 대한 생각을 한 줄 써주세요 <span style="font-weight:400;color:var(--muted)">(익명)</span></div>
+            <div class="anon-comments" id="ac1">
+              <div class="anon-item"><span class="anon-dot"></span>직급 구분 없이 의견을 말할 수 있는 분위기가 생겼으면 합니다.</div>
+              <div class="anon-item"><span class="anon-dot"></span>회의 중 상급자 눈치를 보는 경우가 아직 있는 것 같아요.</div>
+              <div class="anon-item"><span class="anon-dot"></span>팀장님이 먼저 반말 없이 대해주셔서 훨씬 편합니다.</div>
+            </div>
+            <div class="anon-input-row">
+              <input class="anon-input" type="text" id="ai1" placeholder="이 문항에 대해 한 줄 의견을 남겨주세요..." maxlength="100">
+              <button class="anon-send" onclick="addAnon(1)">등록</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 문항 2 -->
+      <div class="star-card">
+        <div class="star-card-head">
+          <div class="scq-num">문항 ②</div>
+          <div class="scq-text" style="font-size:18px;font-weight:900;line-height:1.5">"우리 팀은 구성원의 상황을 고려해주며 업무를 진행한다"</div>
+        </div>
+        <div class="star-card-body">
+          <div class="star-row">
+            <span class="star-label">내 평가</span>
+            <div class="stars" id="stars2">
+              <span class="star lit" onclick="rateStar(2,1)">★</span>
+              <span class="star lit" onclick="rateStar(2,2)">★</span>
+              <span class="star lit" onclick="rateStar(2,3)">★</span>
+              <span class="star lit" onclick="rateStar(2,4)">★</span>
+              <span class="star" onclick="rateStar(2,5)">★</span>
+            </div>
+            <span id="star2-val" style="font-size:15px;font-weight:700;color:var(--m2d);margin-left:8px">4점</span>
+          </div>
+          <!-- 팀 전체 평균 가로 차트만 -->
+          <div style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px">
+              <span>팀 전체 평균 결과</span><span style="color:var(--m2d)">3.2점 / 5점</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--muted);flex-shrink:0">1점</span>
+              <div class="star-result-bar" style="flex:1;height:16px"><div class="srb-fill" style="width:64%;height:100%"></div></div>
+              <span style="font-size:12px;color:var(--muted);flex-shrink:0">5점</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:5px">14명 참여 완료</div>
+          </div>
+          <!-- 익명 한 줄 의견 -->
+          <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
+            <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px">💬 이 문항에 대한 생각을 한 줄 써주세요 <span style="font-weight:400;color:var(--muted)">(익명)</span></div>
+            <div class="anon-comments" id="ac2">
+              <div class="anon-item"><span class="anon-dot"></span>급한 업무 요청 시 개인 사정을 물어봐 주시면 좋겠습니다.</div>
+              <div class="anon-item"><span class="anon-dot"></span>최근 팀장님이 먼저 상황을 확인해주셔서 고마웠습니다.</div>
+            </div>
+            <div class="anon-input-row">
+              <input class="anon-input" type="text" id="ai2" placeholder="이 문항에 대해 한 줄 의견을 남겨주세요..." maxlength="100">
+              <button class="anon-send" onclick="addAnon(2)">등록</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:10px">
+      <button class="submit-vote-btn" id="voteBtn" style="max-width:360px" onclick="submitVote()">✅ 투표 제출하기 (익명)</button>
+      <div class="vote-result-msg" id="voteMsg">투표가 완료되었습니다! 결과가 팀 리더에게 전달됩니다. 감사합니다 🙏</div>
+    </div>
+  </div>
+
+  <!-- ══ WEEK 1~2 : 유형 테스트 & 감사 릴레이 ═══════════ -->
+  <div class="week-panel" id="week2">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px">
+
+      <!-- 존중 유형 테스트 -->
+      <div>
+        <div class="sec-label">나의 존중 유형 테스트</div>
+        <div class="type-test-card">
+          <div class="ttc-head">
+            <div class="ttc-title">🔍 나는 어떤 존중 스타일?</div>
+            <div class="ttc-sub">5개 질문으로 나의 존중 유형을 찾아보세요. 결과는 팀 피드에 공개됩니다.</div>
+          </div>
+          <div class="ttc-body">
+            <div class="test-q">
+              <div class="test-q-text">① 팀원과 의견 충돌 시 나는?</div>
+              <div class="test-opts">
+                <div class="test-opt" onclick="chooseTestOpt(this,&#39;q1&#39;,&#39;A&#39;)">끝까지 듣고 의견을 말한다</div>
+                <div class="test-opt" onclick="chooseTestOpt(this,&#39;q1&#39;,&#39;B&#39;)">내 논리를 바로 설명한다</div>
+                <div class="test-opt chosen" onclick="chooseTestOpt(this,&#39;q1&#39;,&#39;C&#39;)">분위기 살피며 조율한다</div>
+              </div>
+            </div>
+            <div class="test-q">
+              <div class="test-q-text">② 새 팀원이 합류했을 때 나는?</div>
+              <div class="test-opts">
+                <div class="test-opt" onclick="chooseTestOpt(this,&#39;q2&#39;,&#39;A&#39;)">먼저 말 걸고 도움을 준다</div>
+                <div class="test-opt" onclick="chooseTestOpt(this,&#39;q2&#39;,&#39;B&#39;)">필요할 때 도와줄 준비를 한다</div>
+                <div class="test-opt chosen" onclick="chooseTestOpt(this,&#39;q2&#39;,&#39;C&#39;)">천천히 알아가는 편이다</div>
+              </div>
+            </div>
+            <div class="test-q">
+              <div class="test-q-text">③ 팀원이 실수했을 때 나는?</div>
+              <div class="test-opts">
+                <div class="test-opt" onclick="chooseTestOpt(this,&#39;q3&#39;,&#39;A&#39;)">왜 그랬는지 먼저 물어본다</div>
+                <div class="test-opt" onclick="chooseTestOpt(this,&#39;q3&#39;,&#39;B&#39;)">해결책을 바로 같이 찾는다</div>
+                <div class="test-opt chosen" onclick="chooseTestOpt(this,&#39;q3&#39;,&#39;C&#39;)">괜찮다고 먼저 위로한다</div>
+              </div>
+            </div>
+            <div class="test-q">
+              <div class="test-q-text">④ 내가 중요하게 생각하는 팀 문화는?</div>
+              <div class="test-opts">
+                <div class="test-opt" onclick="chooseTestOpt(this,&#39;q4&#39;,&#39;A&#39;)">솔직한 소통</div>
+                <div class="test-opt" onclick="chooseTestOpt(this,&#39;q4&#39;,&#39;B&#39;)">명확한 역할 분담</div>
+                <div class="test-opt chosen" onclick="chooseTestOpt(this,&#39;q4&#39;,&#39;C&#39;)">심리적 안전감</div>
+              </div>
+            </div>
+            <div class="test-q" style="border:none;margin-bottom:0;padding-bottom:0">
+              <div class="test-q-text">⑤ 나는 존중받는다고 느낄 때는?</div>
+              <div class="test-opts">
+                <div class="test-opt" onclick="chooseTestOpt(this,&#39;q5&#39;,&#39;A&#39;)">내 말을 끝까지 들어줄 때</div>
+                <div class="test-opt" onclick="chooseTestOpt(this,&#39;q5&#39;,&#39;B&#39;)">내 전문성을 인정해줄 때</div>
+                <div class="test-opt chosen" onclick="chooseTestOpt(this,&#39;q5&#39;,&#39;C&#39;)">내 상황을 이해해줄 때</div>
+              </div>
+            </div>
+            <button class="test-submit" onclick="submitTest()">결과 보기 →</button>
+
+            <div class="type-result show" id="typeResult">
+              <div class="tr-header">
+                <div class="tr-emoji" id="typeEmoji">🤝</div>
+                <div class="tr-type-name" id="typeName">배려형 조율자</div>
+                <div class="tr-type-sub" id="typeSub">상황을 읽고 유연하게 배려하는 유형</div>
+              </div>
+              <div class="tr-body">
+                <div class="tr-desc" id="typeDesc">팀원의 상황을 먼저 살피고 분위기를 조율합니다. 갈등을 부드럽게 해소하는 역할을 자연스럽게 맡습니다.</div>
+                <div class="tr-tags" id="typeTags"><span class="tr-tag">배려</span><span class="tr-tag">유연성</span><span class="tr-tag">조율</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 존중 지도 -->
+        <div class="respect-map-card" style="margin-top:18px">
+          <div class="rmc-head">
+            <div class="rmc-title">🗺️ 우리 팀 존중 지도</div>
+            <div class="rmc-sub">팀원 전원의 유형이 모이면 자동 완성됩니다</div>
+          </div>
+          <div class="rmc-body">
+            <div class="hex-wrap">
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <polygon id="hex" points="100,10 168,50 168,130 100,170 32,130 32,50" fill="none"></polygon>
+                </defs>
+                <!-- grid rings -->
+                <polygon points="100,50 134,70 134,110 100,130 66,110 66,70" fill="none" stroke="#E2E8F0" stroke-width="1.5"></polygon>
+                <polygon points="100,30 151,60 151,120 100,150 49,120 49,60" fill="none" stroke="#E2E8F0" stroke-width="1.5"></polygon>
+                <polygon points="100,15 165,52 165,128 100,165 35,128 35,52" fill="none" stroke="#E2E8F0" stroke-width="1.5"></polygon>
+                <!-- axes -->
+                <line x1="100" y1="15" x2="100" y2="165" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="35" y1="52" x2="165" y2="128" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="165" y1="52" x2="35" y2="128" stroke="#E2E8F0" stroke-width="1"></line>
+                <!-- data area -->
+                <polygon points="100,30 148,64 142,118 100,148 58,112 62,62" fill="rgba(139,92,246,.18)" stroke="var(--m2)" stroke-width="2.5"></polygon>
+                <!-- labels -->
+                <text x="100" y="8" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">경청형</text>
+                <text x="172" y="52" text-anchor="start" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">조율형</text>
+                <text x="172" y="132" text-anchor="start" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">직관형</text>
+                <text x="100" y="178" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">배려형</text>
+                <text x="28" y="132" text-anchor="end" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">공감형</text>
+                <text x="28" y="52" text-anchor="end" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">원칙형</text>
+              </svg>
+            </div>
+            <div class="hex-member-list">
+              <div class="hml-item"><div class="hml-dot" style="background:#8B5CF6"></div><div class="hml-name">김민준</div><div class="hml-type">경청형</div><div class="hml-badge">👂 경청형</div></div>
+              <div class="hml-item"><div class="hml-dot" style="background:#EC4899"></div><div class="hml-name">이서연</div><div class="hml-type">공감형</div><div class="hml-badge">💛 공감형</div></div>
+              <div class="hml-item"><div class="hml-dot" style="background:#0369A1"></div><div class="hml-name">박도현</div><div class="hml-type">원칙형</div><div class="hml-badge">📐 원칙형</div></div>
+              <div class="hml-item"><div class="hml-dot" style="background:#B45309"></div><div class="hml-name">최지우</div><div class="hml-type">조율형</div><div class="hml-badge">🤝 조율형</div></div>
+              <div class="hml-item" style="opacity:.4"><div class="hml-dot" style="background:#94A3B8"></div><div class="hml-name">한수진</div><div class="hml-type">테스트 대기</div><div class="hml-badge" style="background:var(--border);color:var(--muted)">대기중</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 당신 덕분에 감사 릴레이 -->
+      <div>
+        <div class="sec-label">당신 덕분에 — 감사 릴레이</div>
+        <div class="letter-compose">
+          <div class="lc-head">
+            <div><div class="lc-head-title">💌 감사 편지 작성하기</div><div class="lc-head-sub">팀원에게 감사 메시지를 전달해 보세요 (익명)</div></div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-form">
+              <div class="lc-row">
+                <span class="lc-label">받는 사람</span>
+                <select class="lc-select" id="letterTo" onchange="updatePreview()">
+                  <option value="">팀원을 선택해주세요</option>
+                  <option>김민준</option><option>이서연</option><option>박도현</option>
+                  <option>최지우</option><option>한수진</option><option>정우성</option>
+                  <option>오민지</option><option>강태양</option>
+                </select>
+              </div>
+              <div style="font-size:14px;color:var(--sub)">덕분에...</div>
+              <div class="lc-row">
+                <input class="lc-input" type="text" id="letterMsg" placeholder="할 수 있었습니다 (직접 입력해주세요)" oninput="updatePreview()">
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">미리보기</div>
+                <div class="lc-preview" id="letterPreview"><span class="name-hl">김민준</span>님 덕분에 <span class="msg-hl">OOO</span>할 수 있었습니다.</div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <button class="lc-send-btn" onclick="sendLetter()">💌 편지 보내기</button>
+                <div style="font-size:12px;color:var(--muted)">다음 지목 →</div>
+                <select class="lc-select" style="max-width:160px" id="nextPerson">
+                  <option value="">다음 사람 선택</option>
+                  <option>이서연</option><option>박도현</option><option>최지우</option>
+                  <option>한수진</option><option>정우성</option><option>오민지</option>
+                </select>
+              </div>
+              <div class="lc-progress">
+                <span style="white-space:nowrap;font-weight:700">릴레이 현황</span>
+                <div class="lc-prog-bar"><div class="lc-prog-fill" id="relayFill" style="width:64%"></div></div>
+                <span id="relayNum" style="white-space:nowrap;font-weight:700;color:var(--m2d)">9/14명</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 받은 편지함 -->
+        <div class="letter-inbox">
+          <div class="li-head">
+            <div class="li-head-title">📬 받은 편지함</div>
+            <span class="li-badge">NEW 2</span>
+          </div>
+          <div class="letter-list">
+            <div class="letter-item" onclick="openLetter(this)">
+              <div class="letter-item-header">
+                <span class="li-envelope">💌</span>
+                <div><div style="font-size:13px;font-weight:700;color:var(--text)">익명의 팀원으로부터</div><div class="li-from">감사 메시지가 도착했습니다</div></div>
+                <span class="li-time">1시간 전</span>
+                <div class="li-new" style="display: none;"></div>
+              </div>
+              <div class="letter-item-body open">
+                <div class="letter-text">김민준님 덕분에 지난주 발표 준비를 끝까지 마칠 수 있었습니다. 늦은 시간까지 함께 자료를 검토해주신 덕분에 자신 있게 발표할 수 있었어요. 정말 감사합니다.</div>
+                <div class="letter-sig">— 익명의 동료로부터 💜</div>
+                <div class="next-person">➡ 다음: <strong style="color:var(--m2d)">이서연님</strong>에게 배턴이 전달됩니다</div>
+              </div>
+            </div>
+            <div class="letter-item" onclick="openLetter(this)">
+              <div class="letter-item-header">
+                <span class="li-envelope">💌</span>
+                <div><div style="font-size:13px;font-weight:700;color:var(--text)">익명의 팀원으로부터</div><div class="li-from">감사 메시지가 도착했습니다</div></div>
+                <span class="li-time">어제</span>
+                <div class="li-new" style="display: none;"></div>
+              </div>
+              <div class="letter-item-body open">
+                <div class="letter-text">김민준님 덕분에 복잡한 개발 이슈를 빠르게 해결할 수 있었습니다. 항상 막히는 부분이 있을 때 먼저 도움을 주셔서 팀 전체가 든든합니다.</div>
+                <div class="letter-sig">— 익명의 동료로부터 💜</div>
+              </div>
+            </div>
+            <div class="letter-item" onclick="openLetter(this)">
+              <div class="letter-item-header">
+                <span class="li-envelope">📩</span>
+                <div><div style="font-size:13px;font-weight:700;color:var(--text)">박도현님으로부터</div><div class="li-from">읽은 편지</div></div>
+                <span class="li-time">3일 전</span>
+              </div>
+              <div class="letter-item-body open">
+                <div class="letter-text">김민준님 덕분에 신규 입사 후 팀에 빠르게 적응할 수 있었습니다. 첫날부터 챙겨주신 덕분에 낯선 환경이 전혀 두렵지 않았어요.</div>
+                <div class="letter-sig">— 박도현 드림 💜</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ WEEK 2~4 : 리더 피드백 ══════════════════════════ -->
+  <div class="week-panel" id="week3">
+    <div class="relay-intro"><strong>리더 피드백 메시지</strong><br>Week 1~2에서 측정한 존중·배려 지수 결과를 전달받은 리더들이 조직의 존중과 배려에 대한 방향과 의견을 메시지로 작성합니다. 동시에 실장/소장은 팀장에게 감사 편지를 전달합니다.</div>
+
+    <!-- 지수 결과 + 존중 지도 가로 배치 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:22px;align-items:start">
+
+      <!-- 문항 1 결과 -->
+      <div style="background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden">
+        <div style="padding:14px 18px;background:linear-gradient(135deg,var(--m2l),#EDE9FE);border-bottom:1px solid var(--border)">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--m2d);text-transform:uppercase;margin-bottom:5px">문항 ① 결과</div>
+          <div style="font-size:15px;font-weight:800;color:var(--text);line-height:1.5">"직급·연차 관계없이 서로 존중하는 언어와 태도를 유지한다"</div>
+        </div>
+        <div style="padding:16px 18px">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:12px">
+            <div style="font-size:38px;font-weight:900;color:var(--m2d);line-height:1">3.6</div>
+            <div style="font-size:14px;color:var(--muted)">/ 5점 · 팀 평균</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="font-size:11px;color:var(--muted);flex-shrink:0">1점</span>
+            <div style="flex:1;height:14px;background:var(--border);border-radius:7px;overflow:hidden">
+              <div style="width:72%;height:100%;background:linear-gradient(90deg,var(--m2d),var(--m2));border-radius:7px"></div>
+            </div>
+            <span style="font-size:11px;color:var(--muted);flex-shrink:0">5점</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <span style="font-size:13px;padding:4px 12px;border-radius:999px;background:var(--m2l);color:var(--m2d);font-weight:700">14명 참여</span>
+            <span style="font-size:13px;padding:4px 12px;border-radius:999px;background:#DCFCE7;color:#065F46;font-weight:700">↑ 전사 평균 대비 +0.2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 문항 2 결과 -->
+      <div style="background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden">
+        <div style="padding:14px 18px;background:linear-gradient(135deg,#FDF4FF,#F3E8FF);border-bottom:1px solid var(--border)">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--m2d);text-transform:uppercase;margin-bottom:5px">문항 ② 결과</div>
+          <div style="font-size:15px;font-weight:800;color:var(--text);line-height:1.5">"구성원의 상황을 고려해주며 업무를 진행한다"</div>
+        </div>
+        <div style="padding:16px 18px">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:12px">
+            <div style="font-size:38px;font-weight:900;color:var(--m2d);line-height:1">3.2</div>
+            <div style="font-size:14px;color:var(--muted)">/ 5점 · 팀 평균</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="font-size:11px;color:var(--muted);flex-shrink:0">1점</span>
+            <div style="flex:1;height:14px;background:var(--border);border-radius:7px;overflow:hidden">
+              <div style="width:64%;height:100%;background:linear-gradient(90deg,var(--m2d),var(--m2));border-radius:7px"></div>
+            </div>
+            <span style="font-size:11px;color:var(--muted);flex-shrink:0">5점</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <span style="font-size:13px;padding:4px 12px;border-radius:999px;background:var(--m2l);color:var(--m2d);font-weight:700">14명 참여</span>
+            <span style="font-size:13px;padding:4px 12px;border-radius:999px;background:#FEF3C7;color:#92400E;font-weight:700">⚠ 개선 필요 영역</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우리 팀 존중 지도 -->
+      <div style="background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden">
+        <div style="padding:14px 18px;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)">
+          <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:2px">🗺️ 우리 팀 존중 지도</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.45)">팀원 유형 분포 — Week2 테스트 결과</div>
+        </div>
+        <div style="padding:14px 18px;display:flex;gap:14px;align-items:center">
+          <div style="width:140px;height:140px;flex-shrink:0">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="100,50 134,70 134,110 100,130 66,110 66,70" fill="none" stroke="#E2E8F0" stroke-width="1.5"></polygon>
+              <polygon points="100,30 151,60 151,120 100,150 49,120 49,60" fill="none" stroke="#E2E8F0" stroke-width="1.5"></polygon>
+              <polygon points="100,15 165,52 165,128 100,165 35,128 35,52" fill="none" stroke="#E2E8F0" stroke-width="1.5"></polygon>
+              <line x1="100" y1="15" x2="100" y2="165" stroke="#E2E8F0" stroke-width="1"></line>
+              <line x1="35" y1="52" x2="165" y2="128" stroke="#E2E8F0" stroke-width="1"></line>
+              <line x1="165" y1="52" x2="35" y2="128" stroke="#E2E8F0" stroke-width="1"></line>
+              <polygon points="100,30 148,64 142,118 100,148 58,112 62,62" fill="rgba(139,92,246,.2)" stroke="var(--m2)" stroke-width="2.5"></polygon>
+              <text x="100" y="8" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">경청형</text>
+              <text x="172" y="52" text-anchor="start" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">조율형</text>
+              <text x="172" y="132" text-anchor="start" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">직관형</text>
+              <text x="100" y="178" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">배려형</text>
+              <text x="28" y="132" text-anchor="end" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">공감형</text>
+              <text x="28" y="52" text-anchor="end" font-size="9" fill="#94A3B8" font-family="Noto Sans KR">원칙형</text>
+            </svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;flex:1">
+            <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:50%;background:#8B5CF6;flex-shrink:0"></div><span style="font-size:12px;color:var(--text);font-weight:600">경청형</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--m2d)">3명</span></div>
+            <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:50%;background:#EC4899;flex-shrink:0"></div><span style="font-size:12px;color:var(--text);font-weight:600">공감형</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--m2d)">3명</span></div>
+            <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:50%;background:#0369A1;flex-shrink:0"></div><span style="font-size:12px;color:var(--text);font-weight:600">원칙형</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--m2d)">2명</span></div>
+            <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:50%;background:#B45309;flex-shrink:0"></div><span style="font-size:12px;color:var(--text);font-weight:600">조율형</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--m2d)">2명</span></div>
+            <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:50%;background:#0F766E;flex-shrink:0"></div><span style="font-size:12px;color:var(--text);font-weight:600">배려형</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--m2d)">2명</span></div>
+            <div style="display:flex;align-items:center;gap:6px;opacity:.4"><div style="width:8px;height:8px;border-radius:50%;background:#94A3B8;flex-shrink:0"></div><span style="font-size:12px;color:var(--muted)">미완료</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)">2명</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="leader-feedback-section">
+      <div class="sec-label">리더 피드백 메시지 &amp; 감사 편지</div>
+      <div class="lfs-grid">
+
+        <!-- 본부장 -->
+        <div class="lf-card">
+          <div class="lf-card-head">
+            <div class="person-photo">
+              <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="26" cy="26" r="26" fill="#0F766E"></circle>
+                <circle cx="26" cy="20" r="10" fill="#FDDCB5"></circle>
+                <ellipse cx="26" cy="44" rx="14" ry="9" fill="#FDDCB5"></ellipse>
+                <path d="M16 17 Q26 9 36 17 L36 13 Q26 5 16 13Z" fill="#3D2B1F"></path>
+                <circle cx="22" cy="19" r="1.8" fill="#1a0d00"></circle>
+                <circle cx="30" cy="19" r="1.8" fill="#1a0d00"></circle>
+                <path d="M23 23 Q26 26 29 23" stroke="#C68642" stroke-width="1.2" fill="none" stroke-linecap="round"></path>
+                <rect x="18" y="39" width="16" height="9" rx="4" fill="#0F766E"></rect>
+              </svg>
+            </div>
+            <div>
+              <div class="lf-name">김성훈 본부장</div>
+              <div class="lf-role">전략사업본부</div>
+            </div>
+            <div class="lf-badge" style="background:var(--m2l);color:var(--m2d)">방향 제시</div>
+          </div>
+          <div class="lf-card-body">
+            <div class="lf-result-ref"><strong>지수 결과 요약</strong> — 문항① 3.6점 / 문항② 3.2점<br>특히 '상황 배려' 항목에서 개선 여지 확인</div>
+            <div class="lf-msg-box">"우리 조직은 직급보다 역할로, 연차보다 기여로 서로를 대해야 합니다. 이번 지수 결과를 보며, 제가 먼저 팀원의 이야기를 더 많이 들어야겠다는 것을 깨달았습니다. 모든 목소리가 동등하게 존중받는 조직을 함께 만들어 나갑시다."</div>
+          </div>
+          <div class="lf-card-footer">
+            <button class="like-btn" onclick="toggleLike(this)">❤️ <span>18</span></button>
+            <button class="cmt-btn" onclick="toggleCmt(this)">💬 댓글 <span>4</span></button>
+          </div>
+          <div class="cmt-area">
+            <div class="cmt-item"><div class="ci-av">익</div>본부장님 말씀이 정말 와닿았습니다. 저도 먼저 변화하겠습니다.</div>
+            <div class="cmt-item"><div class="ci-av">익</div>역할로 대하자는 말씀이 기억에 남을 것 같아요.</div>
+            <div class="cmt-irow"><input class="cmt-input" type="text" placeholder="댓글 달기 (익명)"><button class="cmt-send" onclick="addCmt(this)">등록</button></div>
+          </div>
+        </div>
+
+        <!-- 실장 (피드백 + 감사편지 to 팀장) -->
+        <div class="lf-card">
+          <div class="lf-card-head">
+            <div class="person-photo">
+              <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="26" cy="26" r="26" fill="#7C3AED"></circle>
+                <circle cx="26" cy="20" r="10" fill="#FDDCB5"></circle>
+                <ellipse cx="26" cy="44" rx="14" ry="9" fill="#FDDCB5"></ellipse>
+                <path d="M16 16 Q26 8 36 16" stroke="#5B2D8A" stroke-width="4" fill="none" stroke-linecap="round"></path>
+                <circle cx="22" cy="19" r="1.8" fill="#1a0d00"></circle>
+                <circle cx="30" cy="19" r="1.8" fill="#1a0d00"></circle>
+                <path d="M23 23 Q26 26 29 23" stroke="#C68642" stroke-width="1.2" fill="none" stroke-linecap="round"></path>
+                <rect x="18" y="39" width="16" height="9" rx="4" fill="#7C3AED"></rect>
+              </svg>
+            </div>
+            <div>
+              <div class="lf-name">이정민 실장</div>
+              <div class="lf-role">기획운영실</div>
+            </div>
+            <div class="lf-badge" style="background:#F5F3FF;color:#6D28D9">방향 제시 + 감사</div>
+          </div>
+          <div class="lf-card-body">
+            <div class="lf-result-ref"><strong>지수 결과 요약</strong> — 문항① 3.6점 / 문항② 3.2점<br>'상황 배려' 개선이 우선 과제로 확인됨</div>
+            <div class="lf-msg-box">"배려는 업무 효율보다 사람을 우선시하는 것입니다. 팀원의 상황을 미리 물어보는 문화, 작은 것 같지만 신뢰의 토대가 됩니다. 이달은 '먼저 묻는 달'로 만들어 봅시다."</div>
+            <div class="lf-letter">
+              <div class="lfl-to">💌 → 박재원 팀장님께</div>
+              <div class="lfl-msg">박재원 팀장님 덕분에 기획운영실과 개발1팀의 협업이 훨씬 원활해질 수 있었습니다. 어려운 요청에도 항상 긍정적으로 받아주시는 덕분에 저도 편하게 일할 수 있습니다. 감사합니다.</div>
+              <div class="lfl-sig">— 이정민 실장 드림 💜</div>
+            </div>
+          </div>
+          <div class="lf-card-footer">
+            <button class="like-btn" onclick="toggleLike(this)">❤️ <span>22</span></button>
+            <button class="cmt-btn" onclick="toggleCmt(this)">💬 댓글 <span>6</span></button>
+          </div>
+          <div class="cmt-area">
+            <div class="cmt-item"><div class="ci-av">익</div>먼저 묻는 달! 실천해 보겠습니다.</div>
+            <div class="cmt-irow"><input class="cmt-input" type="text" placeholder="댓글 달기 (익명)"><button class="cmt-send" onclick="addCmt(this)">등록</button></div>
+          </div>
+        </div>
+
+        <!-- 팀장 -->
+        <div class="lf-card">
+          <div class="lf-card-head">
+            <div class="person-photo">
+              <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="26" cy="26" r="26" fill="#0369A1"></circle>
+                <circle cx="26" cy="20" r="10" fill="#FDDCB5"></circle>
+                <ellipse cx="26" cy="44" rx="14" ry="9" fill="#FDDCB5"></ellipse>
+                <rect x="20" y="12" width="12" height="5" rx="2.5" fill="#1E3A5F"></rect>
+                <circle cx="22" cy="19" r="1.8" fill="#1a0d00"></circle>
+                <circle cx="30" cy="19" r="1.8" fill="#1a0d00"></circle>
+                <path d="M23 23 Q26 26 29 23" stroke="#C68642" stroke-width="1.2" fill="none" stroke-linecap="round"></path>
+                <rect x="18" y="39" width="16" height="9" rx="4" fill="#0369A1"></rect>
+              </svg>
+            </div>
+            <div>
+              <div class="lf-name">박재원 팀장</div>
+              <div class="lf-role">개발1팀</div>
+            </div>
+            <div class="lf-badge" style="background:#EFF6FF;color:#1D4ED8">실천 선언</div>
+          </div>
+          <div class="lf-card-body">
+            <div class="lf-result-ref"><strong>우리 팀 지수 결과</strong> — 문항① 3.6점 / 문항② 3.2점<br>2위 팀 대비 '배려' 항목 0.4점 낮음</div>
+            <div class="lf-msg-box">"결과를 보며 제가 먼저 반성했습니다. 업무 요청 전 '요즘 어때요?'라고 먼저 묻겠습니다. 이달 우리 팀 실천 목표: 매주 1:1 5분 대화. 직급 없이 서로의 이름으로 부르는 것도 시작해봅시다."</div>
+          </div>
+          <div class="lf-card-footer">
+            <button class="like-btn" onclick="toggleLike(this)">❤️ <span>31</span></button>
+            <button class="cmt-btn" onclick="toggleCmt(this)">💬 댓글 <span>8</span></button>
+          </div>
+          <div class="cmt-area">
+            <div class="cmt-item"><div class="ci-av">익</div>1:1 대화 정말 기대됩니다!</div>
+            <div class="cmt-item"><div class="ci-av">익</div>이름으로 부르기, 저도 어색하지만 해볼게요 😊</div>
+            <div class="cmt-irow"><input class="cmt-input" type="text" placeholder="댓글 달기 (익명)"><button class="cmt-send" onclick="addCmt(this)">등록</button></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ WEEK 4 : 그라운드룰 ══════════════════════════════ -->
+  <div class="week-panel" id="week4">
+    <div class="w4-card">
+      <div class="w4-header">
+        <div class="w4h-lbl">Week 4 · 팀 세미나 완료 후</div>
+        <div class="w4h-title">팀 그라운드룰 입력</div>
+        <div class="w4h-desc">세미나에서 확정된 존중·배려 그라운드룰을 입력해주세요. 팀장만 입력 가능하며 팀원 전체에게 공개됩니다.</div>
+      </div>
+      <div class="w4-body">
+        <div class="w4-role-badge">🔒 팀장 전용 입력 화면</div>
+        <div class="w4-flbl">우리 팀의 존중·배려 그라운드룰</div>
+        <div class="w4-fdesc">이달 존중·배려 지수 결과와 릴레이 메시지를 기반으로 팀 세미나에서 결정한 내용을 작성해주세요.</div>
+        <textarea class="w4-ta" id="groundrule" placeholder="팀 세미나에서 구성원들과 결정한 존중·배려 그라운드룰을 상세히 작성해주세요"></textarea>
+        <div class="w4-dgrid">
+          <div class="w4-df"><div class="w4-dfl">📅 실천 기간</div><input class="w4-dfi" type="text" placeholder="실천 기간을 입력해주세요"></div>
+          <div class="w4-df"><div class="w4-dfl">🔄 실천 횟수·빈도</div><input class="w4-dfi" type="text" placeholder="횟수와 빈도를 입력해주세요"></div>
+          <div class="w4-df"><div class="w4-dfl">📌 실천 방식</div><input class="w4-dfi" type="text" placeholder="구체적인 실천 방식을 입력해주세요"></div>
+          <div class="w4-df"><div class="w4-dfl">📊 점검 방법</div><input class="w4-dfi" type="text" placeholder="점검 방법을 입력해주세요"></div>
+        </div>
+        <div class="w4-photo-lbl">📸 세미나 진행 사진 업로드</div>
+        <label class="w4-drop"><span style="font-size:28px">📷</span><div><div style="font-size:14px;font-weight:700;color:var(--text)">사진 파일 선택</div><div style="font-size:12px;color:var(--muted)">JPG, PNG · 최대 10MB</div></div><input type="file" accept="image/*" style="display:none" onchange="previewPhoto(this)"></label>
+        <div id="photoPreview" style="margin-top:10px;display:none"><img id="previewImg" style="max-width:100%;border-radius:10px;border:1px solid var(--border)"></div>
+        <button class="w4-submit" onclick="submitGR()">✅ 그라운드룰 확정 및 운영팀 제출</button>
+      </div>
+      <div class="w4-result" id="w4result">
+        <div class="w4r-lbl">📌 우리 팀 확정 그라운드룰</div>
+        <div class="w4r-rule" id="w4rText"></div>
+        <div class="w4r-dets">
+          <div class="w4r-det"><div class="w4r-dk">실천 기간</div><div class="w4r-dv" id="w4rP">—</div></div>
+          <div class="w4r-det"><div class="w4r-dk">실천 빈도</div><div class="w4r-dv" id="w4rF">—</div></div>
+          <div class="w4r-det"><div class="w4r-dk">실천 방식</div><div class="w4r-dv" id="w4rM">—</div></div>
+          <div class="w4r-det"><div class="w4r-dk">점검 방법</div><div class="w4r-dv" id="w4rC">—</div></div>
+        </div>
+        <div style="margin-top:10px;font-size:13px;color:var(--muted)">✅ 운영팀 전송 완료 · 팀원 전체 공개 완료</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// Dashboard toggle
+const DB_H=172;let dbVisible=true;
+function toggleDB(){
+  const db=document.getElementById('db');const btn=document.getElementById('dbToggleBtn');
+  dbVisible=!dbVisible;
+  if(dbVisible){db.classList.remove('hidden');document.body.style.paddingTop=DB_H+'px';btn.textContent='▲ 대시보드 숨기기';}
+  else{db.classList.add('hidden');document.body.style.paddingTop='0';btn.textContent='▼ 대시보드 보이기';}
+}
+function toggleMi(b){b.classList.toggle('done');b.textContent=b.classList.contains('done')?'✓':'';}
+function toggleProg(btn){
+  const d=document.getElementById('progInline');d.classList.toggle('open');
+  btn.textContent=d.classList.contains('open')?'📊 실/본부 접기 ▴':'📊 실/본부 상세 ▾';
+}
+// Week tabs
+function showWeek(n,btn){
+  document.querySelectorAll('.week-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.wn-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('week'+n).classList.add('active');btn.classList.add('active');
+}
+// Star rating
+const ratings={1:0,2:0};
+function rateStar(q,val){
+  ratings[q]=val;
+  const stars=document.querySelectorAll(`#stars${q} .star`);
+  stars.forEach((s,i)=>{s.classList.toggle('lit',i<val)});
+  document.getElementById(`star${q}-val`).textContent=val+'점';
+  checkVoteReady();
+}
+function checkVoteReady(){
+  const btn=document.getElementById('voteBtn');
+  btn.disabled=!(ratings[1]>0&&ratings[2]>0);
+}
+checkVoteReady();
+function submitVote(){
+  document.getElementById('voteBtn').disabled=true;
+  document.getElementById('voteBtn').textContent='✅ 투표 완료';
+  document.getElementById('voteMsg').classList.add('show');
+}
+// Type test
+const answers={};
+function chooseTestOpt(el,q,val){
+  el.closest('.test-opts').querySelectorAll('.test-opt').forEach(o=>o.classList.remove('chosen'));
+  el.classList.add('chosen');answers[q]=val;
+}
+const typeData={
+  A:{emoji:'👂',name:'경청형 공감자',sub:'상대의 말에 귀 기울이는 따뜻한 존중',desc:'상대의 말을 끝까지 듣고 공감하는 것을 중요하게 여깁니다. 팀 내 심리적 안전감을 만드는 핵심 역할을 합니다.',tags:['경청','공감','안전감']},
+  B:{emoji:'📐',name:'원칙형 논리자',sub:'명확한 기준으로 공정하게 존중하는 유형',desc:'논리와 일관성을 기반으로 모두에게 공정하게 대합니다. 팀의 규칙과 기준을 세우는 데 탁월합니다.',tags:['공정성','일관성','명확함']},
+  C:{emoji:'🤝',name:'배려형 조율자',sub:'상황을 읽고 유연하게 배려하는 유형',desc:'팀원의 상황을 먼저 살피고 분위기를 조율합니다. 갈등을 부드럽게 해소하는 역할을 자연스럽게 맡습니다.',tags:['배려','유연성','조율']}
+};
+function submitTest(){
+  const counts={A:0,B:0,C:0};
+  Object.values(answers).forEach(v=>counts[v]=(counts[v]||0)+1);
+  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  const d=typeData[top]||typeData.A;
+  document.getElementById('typeEmoji').textContent=d.emoji;
+  document.getElementById('typeName').textContent=d.name;
+  document.getElementById('typeSub').textContent=d.sub;
+  document.getElementById('typeDesc').textContent=d.desc;
+  document.getElementById('typeTags').innerHTML=d.tags.map(t=>`<span class="tr-tag">${t}</span>`).join('');
+  document.getElementById('typeResult').classList.add('show');
+}
+// Letter preview
+function updatePreview(){
+  const to=document.getElementById('letterTo').value||'OOO';
+  const msg=document.getElementById('letterMsg').value||'OOO';
+  document.getElementById('letterPreview').innerHTML=`<span class="name-hl">${to}</span>님 덕분에 <span class="msg-hl">${msg}</span>할 수 있었습니다.`;
+}
+let relayCount=9;
+function sendLetter(){
+  const to=document.getElementById('letterTo').value;const msg=document.getElementById('letterMsg').value;
+  if(!to||!msg){alert('받는 사람과 메시지를 모두 입력해주세요.');return;}
+  relayCount=Math.min(relayCount+1,14);
+  document.getElementById('relayFill').style.width=Math.round(relayCount/14*100)+'%';
+  document.getElementById('relayNum').textContent=`${relayCount}/14명`;
+  document.getElementById('letterTo').value='';
+  document.getElementById('letterMsg').value='';
+  updatePreview();
+  alert(`💌 ${to}님께 감사 편지가 전달되었습니다!`);
+}
+function openLetter(item){
+  const body=item.querySelector('.letter-item-body');
+  const dot=item.querySelector('.li-new');
+  body.classList.toggle('open');
+  if(dot)dot.style.display='none';
+}
+// Like / comment
+function toggleLike(btn){
+  btn.classList.toggle('liked');const s=btn.querySelector('span');
+  s.textContent=btn.classList.contains('liked')?+s.textContent+1:+s.textContent-1;
+}
+function toggleCmt(btn){btn.closest('.lf-card-footer').nextElementSibling.classList.toggle('open')}
+function addCmt(btn){
+  const row=btn.parentElement;const inp=row.querySelector('.cmt-input');const v=inp.value.trim();if(!v)return;
+  const area=btn.closest('.cmt-area');const item=document.createElement('div');item.className='cmt-item';
+  item.innerHTML=`<div class="ci-av">익</div>${v}`;area.insertBefore(item,row);inp.value='';
+}
+function addAnon(n){
+  const inp=document.getElementById('ai'+n);const v=inp.value.trim();if(!v)return;
+  const wrap=document.getElementById('ac'+n);
+  const item=document.createElement('div');item.className='anon-item';
+  item.innerHTML=`<span class="anon-dot"></span>${v}`;
+  wrap.appendChild(item);inp.value='';
+}
+function submitGR(){
+  const rule=document.getElementById('groundrule').value.trim();if(!rule){alert('그라운드룰을 입력해주세요.');return;}
+  document.getElementById('w4rText').textContent=rule;
+  const inps=document.querySelectorAll('.w4-dfi');const ids=['w4rP','w4rF','w4rM','w4rC'];
+  inps.forEach((inp,i)=>{document.getElementById(ids[i]).textContent=inp.value||'—';});
+  document.getElementById('w4result').classList.add('show');alert('✅ 그라운드룰이 확정되었습니다!');
+}
+function previewPhoto(input){
+  if(!input.files||!input.files[0])return;
+  const r=new FileReader();r.onload=e=>{document.getElementById('previewImg').src=e.target.result;document.getElementById('photoPreview').style.display='block';};r.readAsDataURL(input.files[0]);
+}
+</script>
+
+
+</body></html>
